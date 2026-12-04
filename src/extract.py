@@ -65,3 +65,29 @@ if __name__ == "__main__":
             len(weather["hourly"]["time"]),
             len(air["hourly"]["time"]),
         )
+
+ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
+
+
+def extract_weather_range(city, start_date, end_date):
+    params = {
+        "latitude": city["latitude"],
+        "longitude": city["longitude"],
+        "start_date": start_date,
+        "end_date": end_date,
+        "hourly": "temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m",
+        "timezone": "Asia/Colombo",
+    }
+    return fetch_json(ARCHIVE_URL, params)
+
+
+def extract_air_quality_range(city, start_date, end_date):
+    params = {
+        "latitude": city["latitude"],
+        "longitude": city["longitude"],
+        "start_date": start_date,
+        "end_date": end_date,
+        "hourly": "pm10,pm2_5,us_aqi",
+        "timezone": "Asia/Colombo",
+    }
+    return fetch_json(AIR_URL, params)
