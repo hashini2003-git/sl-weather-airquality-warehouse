@@ -1,7 +1,7 @@
 INSERT INTO clean.hourly_observations
     (city, observed_at, temperature_c, humidity_pct, precipitation_mm,
      wind_speed_kmh, pm10, pm2_5, us_aqi)
-SELECT
+SELECT DISTINCT ON (w.city, t.time::timestamp)
     w.city,
     (t.time)::timestamp,
     (w.payload->'hourly'->'temperature_2m'->>(t.idx::int - 1))::numeric,
@@ -17,6 +17,7 @@ JOIN raw.air_quality a
 CROSS JOIN LATERAL
   jsonb_array_elements_text(w.payload->'hourly'->'time')
   WITH ORDINALITY AS t(time, idx)
+ORDER BY w.city, t.time::timestamp, w.fetched_at DESC
 ON CONFLICT (city, observed_at) DO UPDATE SET
     temperature_c    = EXCLUDED.temperature_c,
     humidity_pct     = EXCLUDED.humidity_pct,
