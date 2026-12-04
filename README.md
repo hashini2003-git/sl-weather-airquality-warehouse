@@ -4,7 +4,7 @@
 
 An ETL pipeline and star-schema data warehouse that collects hourly weather and air quality data for five Sri Lankan cities from the free Open-Meteo APIs, stores it in PostgreSQL, and answers questions such as "which city has the worst air quality?".
 
-**Stack:** Python, SQL, PostgreSQL, Docker, pytest, GitHub Actions
+**Stack:** Python, SQL, PostgreSQL, Docker, Apache Airflow, pytest, GitHub Actions
 
 ## Architecture
 
@@ -50,12 +50,25 @@ JOIN mart.dim_city c ON c.city_key = f.city_key
 GROUP BY c.city_name
 ORDER BY avg_aqi DESC;
 ```
+## Orchestration with Airflow
+
+A daily Airflow DAG (`dags/weather_dag.py`) runs three separate tasks in order, with 2 retries per task:
+
+`load_raw >> build_clean >> build_mart`
+
+```bash
+docker compose up -d --build
+```
+
+Airflow UI: `http://localhost:8082`
+
+![Airflow DAG runs](docs/airflow_success.png)
 
 ## Roadmap
 
 - [x] Raw, clean and star-schema layers
 - [x] Backfill
 - [x] Tests and CI
-- [ ] Airflow orchestration
+- [x] Airflow orchestration
 - [ ] dbt models and tests
 - [ ] Dashboard

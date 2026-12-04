@@ -16,5 +16,26 @@ services:
       timeout: 5s
       retries: 10
 
+  airflow:
+    build:
+      context: .
+      dockerfile: Dockerfile.airflow
+    depends_on:
+      warehouse-db:
+        condition: service_healthy
+    command: bash -c "rm -f /opt/airflow/airflow-webserver.pid && airflow standalone"
+    ports:
+      - "8082:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      DB_URL: postgresql+psycopg2://weather:weather_pass@warehouse-db:5432/sl_weather
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./sql:/opt/airflow/sql
+      - ./config:/opt/airflow/config
+      - airflow_data:/opt/airflow
+
 volumes:
   pgdata:
+  airflow_data:
