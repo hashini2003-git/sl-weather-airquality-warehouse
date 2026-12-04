@@ -1,0 +1,7 @@
+[
+  {"name": "Colombo", "district": "Colombo", "latitude": 6.9271, "longitude": 79.8612},
+  {"name": "Kandy", "district": "Kandy", "latitude": 7.2906, "longitude": 80.6337},
+  {"name": "Galle", "district": "Galle", "latitude": 6.0535, "longitude": 80.2210},
+  {"name": "Jaffna", "district": "Jaffna", "latitude": 9.6615, "longitude": 80.0255},
+  {"name": "Negombo", "district": "Gampaha", "latitude": 7.2083, "longitude": 79.8358}
+]
